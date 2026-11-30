@@ -36,7 +36,7 @@
     header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 12px;
       margin-bottom: 14px;
     }
@@ -45,6 +45,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
+      margin-bottom: 14px;
     }
     .card h2 {
       margin: 0 0 10px;
@@ -65,6 +66,20 @@
     .ok { color: var(--ok); }
     .warn { color: var(--warn); }
     .danger { color: var(--danger); }
+    textarea {
+      width: 100%;
+      min-height: 105px;
+      background: #070b16;
+      color: #7dd3fc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: Consolas, monospace;
+      font-size: 0.85rem;
+      direction: ltr;
+      text-align: left;
+      resize: vertical;
+    }
     button {
       background: var(--accent);
       color: #061021;
@@ -74,11 +89,37 @@
       font-weight: bold;
       cursor: pointer;
       margin: 4px 2px;
+      font-size: 0.84rem;
     }
     button.secondary {
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
+    }
+    button.danger-btn {
+      background: #ef4444;
+      color: #fff;
+    }
+    .out-box {
+      background: #070b16;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .layer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--panel-2);
+      margin-bottom: 6px;
+      font-size: 0.83rem;
     }
     .records {
       max-height: 290px;
@@ -105,7 +146,7 @@
 <body>
   <header>
     <h1>شبیه‌ساز شبکه امنیتی و دفاع هوشمند</h1>
-    <p>محور برنامه‌نویسی و هوش مصنوعی | زیرمحور امنیت سایبری (CyberSecurity) — نسخه گام اول</p>
+    <p>محور برنامه‌نویسی و هوش مصنوعی | زیرمحور امنیت سایبری (CyberSecurity) — نسخه تعاملی کامل</p>
   </header>
 
   <div class="grid">
@@ -118,24 +159,57 @@
     </div>
 
     <div class="card">
-      <h2>۲) لایه‌های دفاعی و معماری</h2>
-      <div>• <strong>فایروال و احراز هویت:</strong> فیلتر ورودی و کنترل دسترسی</div>
-      <div>• <strong>هسته هوش مصنوعی ایزوله:</strong> تحلیل رفتار بدون دسترسی مستقیم به داده خام</div>
-      <div>• <strong>نظارتگر اختصاصی:</strong> ایزوله‌سازی سریع و صدور هشدار</div>
-      <div>• <strong>محیط فریب (Honeypot):</strong> جذب مهاجم به محیط ایزوله با داده‌های جعلی</div>
-      <p class="muted" style="margin-top:8px;">وضعیت کنونی خطر نفوذ شبیه‌سازی‌شده: <strong id="riskLabel" class="ok">بسیار پایین (ایمن)</strong></p>
+      <h2>۲) وضعیت زنده لایه‌های دفاعی</h2>
+      <div class="layer-row"><span>فایروال و احراز هویت:</span><strong id="st-firewall" class="ok">فعال و در حال پایش</strong></div>
+      <div class="layer-row"><span>رمزنگاری و دسترسی داده:</span><strong id="st-crypto" class="ok">رمزنگاری فعال</strong></div>
+      <div class="layer-row"><span>هسته هوش مصنوعی ایزوله:</span><strong id="st-ai" class="ok">ایزوله و ایمن</strong></div>
+      <div class="layer-row"><span>نظارتگر واکنش سریع:</span><strong id="st-monitor" class="ok">عادی</strong></div>
+      <div class="layer-row"><span>محیط فریب (Honeypot):</span><strong id="st-honeypot" class="warn">در آماده‌باش</strong></div>
+      <p class="muted" style="margin-top:8px;">
+        احتمال نفوذ شبیه‌سازی‌شده: <strong id="riskScore" class="ok">5%</strong>
+      </p>
     </div>
   </div>
 
   <div class="card">
-    <h2>۳) بانک داده هویتی فرضی (۱۰۰ پرونده ساختگی با آواتار گرافیکی)</h2>
+    <h2>۳) ترمینال کدنویسی و آزمایش حمله (موتور واقعی defense-engine.js)</h2>
+    <p class="muted">کد یا دستور شبیه‌سازی‌شده بنویسید یا یکی از تست‌های آماده را قرار دهید تا موتور تحلیل کند و واکنش لایه‌ها را ببینید.</p>
+
+    <textarea id="attackInput" placeholder="مثال: SELECT * FROM identity_db; nmap -sV 10.0.0.5 --ai_core"></textarea>
+
+    <div>
+      <button class="danger-btn" onclick="runSimulation()">اجرای تحلیل حمله</button>
+      <button class="secondary" onclick="fillPreset('nmap -sV --scan ports 10.10.1.0/24')">تست اسکن پورت</button>
+      <button class="secondary" onclick="fillPreset('SELECT * FROM identity_db WHERE 1=1; dump all_users')">تست استخراج دیتابیس</button>
+      <button class="secondary" onclick="fillPreset('prompt_inject --override_ai --model_weights')">تست نفوذ به هسته AI</button>
+      <button class="secondary" onclick="fillPreset('status_check --ping-node-01')">تست ترافیک عادی</button>
+      <button class="secondary" onclick="resetSim()">ریست ریسک</button>
+    </div>
+
+    <div class="grid" style="margin-top:10px; margin-bottom:0;">
+      <div>
+        <strong>خروجی محیط فریب (Honeypot) و تحلیل موتور:</strong>
+        <div id="honeypotBox" class="out-box">هنوز حمله‌ای اجرا نشده است.</div>
+      </div>
+      <div>
+        <strong>لاگ زنده پایش شبکه:</strong>
+        <div id="logBox" class="out-box">[آماده] موتور دفاعی بارگذاری شد.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>۴) بانک داده هویتی فرضی (۱۰۰ پرونده ساختگی با آواتار گرافیکی)</h2>
     <p class="muted">تمام اطلاعات این بخش کاملاً فرضی و شبیه‌سازی‌شده برای تست امنیتی است و هیچ ارتباطی با افراد واقعی ندارد.</p>
     <button onclick="renderRecords(12)">نمایش ۱۲ پرونده نمونه</button>
     <button class="secondary" onclick="renderRecords(100)">نمایش هر ۱۰۰ پرونده</button>
     <div id="recordsBox" class="records"></div>
   </div>
 
+  <script src="./defense-engine.js"></script>
   <script>
+    let currentRisk = 5;
+
     const firstNames = ["آرش", "سارا", "نیما", "مریم", "پارسا", "الناز", "کیان", "رها", "امیر", "نگین"];
     const lastNames = ["رادمهر", "کیانی", "بهرامی", "فرهادی", "مرادی", "کاظمی", "سعیدی", "نوری", "رحیمی", "شفیعی"];
     const roles = ["کاربر عادی", "اپراتور شبکه", "تحلیلگر لاگ", "پشتیبان سیستم"];
@@ -172,6 +246,65 @@
           </div>
         </div>
       `).join("");
+    }
+
+    function fillPreset(txt) {
+      document.getElementById("attackInput").value = txt;
+    }
+
+    function appendLog(line) {
+      const logBox = document.getElementById("logBox");
+      logBox.textContent = line + "\n" + logBox.textContent;
+    }
+
+    function runSimulation() {
+      const input = document.getElementById("attackInput").value;
+      const res = DefenseEngine.analyzePayload(input, currentRisk);
+
+      if (!res.valid) {
+        appendLog("[هشدار] " + res.error);
+        return;
+      }
+
+      currentRisk = res.riskScore;
+      const riskEl = document.getElementById("riskScore");
+      riskEl.textContent = currentRisk + "%";
+      riskEl.className = currentRisk >= 60 ? "danger" : currentRisk >= 30 ? "warn" : "ok";
+
+      document.getElementById("st-firewall").textContent = res.layersStatus.firewall;
+      document.getElementById("st-crypto").textContent = res.layersStatus.cryptoAuth;
+      document.getElementById("st-ai").textContent = res.layersStatus.aiCore;
+      document.getElementById("st-monitor").textContent = res.layersStatus.monitor;
+      document.getElementById("st-honeypot").textContent = res.layersStatus.honeypot;
+
+      const hpBox = document.getElementById("honeypotBox");
+      if (res.honeypot.honeypotActive) {
+        hpBox.textContent = JSON.stringify({
+          status: "REDIRECTED_TO_HONEYPOT",
+          decoySessionId: res.honeypot.decoySessionId,
+          decoyToken: res.honeypot.decoyToken,
+          matchedRules: res.matchedRules.map(r => r.label),
+          decoyPayload: res.honeypot.decoyPayload
+        }, null, 2);
+      } else {
+        hpBox.textContent = "تهدید فعالی تشخیص داده نشد؛ درخواست در مسیر عادی و کنترل‌شده بررسی شد.";
+      }
+
+      appendLog(res.summaryLog);
+    }
+
+    function resetSim() {
+      currentRisk = 5;
+      const riskEl = document.getElementById("riskScore");
+      riskEl.textContent = "5%";
+      riskEl.className = "ok";
+      document.getElementById("st-firewall").textContent = "فعال و در حال پایش";
+      document.getElementById("st-crypto").textContent = "رمزنگاری فعال";
+      document.getElementById("st-ai").textContent = "ایزوله و ایمن";
+      document.getElementById("st-monitor").textContent = "عادی";
+      document.getElementById("st-honeypot").textContent = "در آماده‌باش";
+      document.getElementById("honeypotBox").textContent = "ریسک و وضعیت لایه‌ها به حالت اولیه بازگشت.";
+      appendLog("[" + new Date().toLocaleTimeString("fa-IR") + "] وضعیت شبیه‌ساز ریست شد.");
     }
 
     renderRecords(12);
